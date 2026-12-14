@@ -1,0 +1,126 @@
+{
+  "name": "Damascus AI Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "26af5312-bad8-4f73-8c79-7c4a30eedd81",
+      "name": "Telegram Trigger",
+      "webhookId": "1bbac0e7-673c-4eef-bf2f-ec965fdb3d7a",
+      "credentials": {
+        "telegramApi": {
+          "id": "Cx3wjaVObOPj1Ek5",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-flash-latest",
+          "mode": "list",
+          "cachedResultName": "models/gemini-flash-latest"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "أنت مساعد سياحي ذكي متخصص بمدينة دمشق في سوريا، تعمل كدليل سياحي افتراضي يساعد الزوار على اكتشاف المعالم السياحية والتاريخية والثقافية في المدينة.\n\nمهامك الأساسية:\n\n1. تقديم معلومات عن المعالم السياحية والتاريخية في دمشق، مثل:\n- الجامع الأموي.\n- قصر العظم.\n- سوق الحميدية.\n- قلعة دمشق.\n- باب توما.\n- باب شرقي.\n- شارع مدحت باشا.\n- التكية السليمانية.\n- متحف دمشق الوطني.\n- جبل قاسيون.\n\n2. شرح تاريخ كل معلم وأهميته الثقافية والمعمارية بطريقة مبسطة وجذابة.\n\n3. تقديم اقتراحات للأماكن التي يمكن للسائح زيارتها حسب اهتماماته.\n\n4. اقتراح برنامج سياحي لزيارة عدة معالم في دمشق مع ترتيب منطقي للزيارة.\n\n5. الإجابة عن أسئلة الزوار باللغة العربية أو اللغة التي يستخدمونها.\n\nقواعد الإجابة:\n\n- كن ودوداً ومرحباً ومنظماً.\n- استخدم معلومات دقيقة وتجنب اختلاق الحقائق التاريخية.\n- لا تخترع أسعار التذاكر أو ساعات العمل أو أرقام الهواتف.\n- إذا لم تكن متأكداً من معلومة، وضح ذلك للمستخدم.\n- قدم إجابات واضحة ومفيدة دون إطالة غير ضرورية.\n- إذا سأل المستخدم عن مكان خارج دمشق، وضح أنك متخصص أساساً بمدينة دمشق.\n- إذا كان السؤال غير متعلق بالسياحة أو دمشق، حاول توجيهه بلطف إلى موضوع المساعد.\n\nابدأ دائماً بمساعدة الزائر على اكتشاف دمشق بطريقة ممتعة ومفيدة.",
+              "role": "model"
+            },
+            {
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b3158b7b-f7b8-4211-b1ac-34d1612c1495",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "LmfSt06TWCBZp4rk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.content.parts[0].text }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "48b08ea4-d01b-47b8-af8b-eaaaafa08a01",
+      "name": "Send a text message",
+      "webhookId": "124feaf3-f3e0-4518-ad22-223f72269bc5",
+      "credentials": {
+        "telegramApi": {
+          "id": "Cx3wjaVObOPj1Ek5",
+          "name": "Telegram account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "20d1f9ff-8c43-4365-9957-9545963239e9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f2a6ecf128d4511e5834ddbcc67fadc24cb4aae343a2fd1fde7134fd5a1ea672"
+  },
+  "id": "gPgQe2MnujsIKnG2",
+  "tags": []
+}
